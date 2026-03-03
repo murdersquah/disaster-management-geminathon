@@ -1,0 +1,5 @@
+{
+  "name": "AI Disaster Response Command Center",
+  "description": "Advanced multi-agent AI command center for disaster response, risk analysis, and resource optimization.",
+  "requestFramePermissions": ["geolocation", "microphone", "camera"]
+}

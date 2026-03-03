@@ -1,0 +1,58 @@
+# AI Disaster Response Command Center - Documentation
+
+## Overview
+The AI Disaster Response Command Center is a high-level, multi-agent AI simulation tool designed for emergency management. It uses Gemini 3 Flash to coordinate specialized AI agents (Medical, Infrastructure, Fire/Hazard, Logistics) to generate actionable disaster response plans.
+
+## Key Features
+
+### 1. Multi-Agent AI Simulation
+- **Medical Coordinator**: Focuses on triage, hospital capacity, and medical supplies.
+- **Infrastructure Analyst**: Monitors structural integrity of buildings, bridges, and power grids.
+- **Fire & Hazard Planner**: Tracks fire spread, chemical leaks, and gas line ruptures.
+- **Logistics Optimizer**: Calculates optimal evacuation routes and resource movement.
+- **Chief Command**: Synthesizes all agent reports into a cohesive, actionable JSON-based plan.
+
+### 2. Tactical Map (Leaflet & OpenStreetMap)
+- **Risk Heatmap**: Displays colored zones (Red, Yellow, Green) representing danger levels.
+- **Road-Following Routes**: Evacuation paths follow actual road networks rather than straight lines.
+- **Shelter Tracking**: Real-time occupancy and status (Safe vs. At-Risk) for emergency shelters.
+- **Predictive Analysis**: Popups explain predicted hazards (e.g., "Likely to flood in 2 hours").
+
+### 3. Real-Time Intelligence
+- **Google Search Integration**: AI agents fetch real-time news, weather reports, and official advisories for the disaster location.
+- **Image Analysis**: Users can upload photos of the disaster for visual context analysis by the AI.
+
+### 4. Interactive Dashboard
+- **Sidebar Navigation**: Fixed left sidebar for switching between Home, Map, Resources, and AI Reasoning views.
+- **Explainable AI (XAI)**: Toggle to see the raw reasoning, confidence scores, and assumptions of each AI agent.
+
+### 5. Signal Trust Engine (Middleware)
+- **Misinformation Filtering**: Uses Gemini to score incoming signals (social, sensors, etc.) for credibility.
+- **Duplicate & Contradiction Detection**: Automatically flags exaggerated language or conflicting reports.
+- **Trust Threshold**: Only signals with a credibility score >= 60 are passed to AI agents for planning.
+
+### 6. Offline-First & Mesh Resilience
+- **IndexedDB Storage**: All signals, mesh messages, and event logs are stored locally.
+- **Mesh Mode**: Simulates P2P message relaying when offline, with automatic cloud sync upon reconnection.
+- **Rule-Based Fallback**: If Gemini is unavailable, a lightweight keyword-based engine takes over to provide basic life-saving checklists and maps.
+- **Local Voice STT**: Speech-to-text processing for quick commands, designed to work with minimal connectivity.
+
+## Technical Architecture
+- **Frontend**: React 18, TypeScript, Tailwind CSS.
+- **Animations**: Framer Motion (motion/react).
+- **Mapping**: Leaflet with React-Leaflet (using CartoDB Dark Matter tiles).
+- **AI Engine**: @google/genai (Gemini 3 Flash).
+- **Local Storage**: IndexedDB (via `idb` library).
+- **Icons**: Lucide-React.
+
+## Important Changes & Refactors
+- **Signal Intelligence Dashboard**: New view for managing and visualizing crisis signals.
+- **Mesh Network Simulation**: New view for P2P communication and sync status.
+- **Connectivity Management**: Added a global connectivity state (Online/Offline) with graceful feature degradation.
+- **Map Signal Overlays**: Signals are now visualized on the tactical map with color-coded markers based on their trust score.
+
+## Environment Variables
+- `GEMINI_API_KEY`: Required for AI simulation and real-time search.
+
+---
+Generated on: 2026-03-02

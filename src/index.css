@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "leaflet/dist/leaflet.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-950 text-zinc-100 antialiased;
+  }
+}
+
+.gm-style-iw {
+  @apply !bg-zinc-900 !text-zinc-100 !rounded-xl !border !border-zinc-800 !p-0;
+}
+
+.gm-style-iw-d {
+  @apply !overflow-hidden;
+}
+
+.gm-ui-hover-effect {
+  @apply !top-2 !right-2 !bg-zinc-800 !rounded-full !p-1;
+}
